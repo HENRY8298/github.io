@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>혜화동 근현대사 흔적 걷기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분한 답사 소책자, 존댓말
+   IDEA: 대학로 붉은 벽돌 위로 흐르던 대학천을 따라 걷는 노선도
+   PICTURE: 머리글 아래 물길처럼 이어지는 8개 지점의 세로 노선
+   COLOUR and TYPE: 벽돌 #8f3b2b, 물빛 #3d7c8c, 종이 #fbf7f1 / 고운바탕 제목 + 본고딕 본문
+   LAYOUT: 한 줄 읽기 폭 680px, 휴대폰 우선 */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f1,#17120f);--ink:light-dark(#241a12,#efe5da);--soft:light-dark(#6b5a4c,#bfae9e);--brick:light-dark(#8f3b2b,#c46a55);--water:light-dark(#3d7c8c,#79b8c6);--line:light-dark(#e6dccf,#33291f);--card:light-dark(#fff,#211a15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.25;text-wrap:balance}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.nav{display:none}body{background:#fff;color:#000}.stop,.poem,.share{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--brick);color:#fff8f0;padding:40px 0 34px;background-image:linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px);background-size:100% 30px,60px 30px}
+.hero .kick{font-size:14px;opacity:.9;margin:0 0 6px}
+.hero h1{font-size:clamp(32px,8.5vw,46px);margin:0 0 14px}
+.hero p.lead{margin:0;font-size:16.5px;opacity:.95}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <p class="kick">대학로 평화답사 · 2026년 12월 12일</p>
+    <h1>혜화동 근현대사<br>흔적 걷기</h1>
+    <p class="lead">대학로 아래로 흐르던 물길을 따라, 식민지의 제국대학과 해방 뒤 대학생들의 저항, 그 속에서 국적을 넘어 손잡은 사람들의 흔적을 걷습니다.</p>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.nav a{flex:none;font-size:14.5px;font-weight:600;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.nav a:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+</style>
+<nav class="nav" aria-label="목차">
+  <div class="wrap">
+    <a href="#route">걷는 길</a><a href="#stops">장소별 이야기</a><a href="#poems">시와 노래</a><a href="#timeline">연표</a><a href="#read">더 읽을거리</a>
+  </div>
+</nav>
+
+<style>
+section{padding:36px 0 8px}
+h2{font-size:clamp(26px,6.5vw,32px);margin:0 0 18px;color:var(--brick)}
+.route{list-style:none;margin:0;padding:0;position:relative}
+.route::before{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:6px;border-radius:3px;background:linear-gradient(var(--water),color-mix(in srgb,var(--water) 55%,transparent))}
+.route li{position:relative;padding:8px 0 8px 54px;min-height:52px}
+.route a{color:var(--ink);text-decoration:none;display:block}
+.route .n{position:absolute;left:0;top:8px;width:40px;height:40px;border-radius:50%;background:var(--card);border:3px solid var(--water);display:grid;place-items:center;font-weight:700;font-size:16px;color:var(--water)}
+.route b{display:block;font-size:17.5px}
+.route span{font-size:14.5px;color:var(--soft)}
+.tip{margin:16px 0 0;font-size:14.5px;color:var(--soft)}
+</style>
+<style>
+.share{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:26px 0 0}
+.share .qr{background:#fff;padding:10px;border-radius:10px;width:148px;height:148px}
+.share .qr img,.share .qr canvas{display:block;width:128px!important;height:128px!important}
+.share h2{font-size:20px;margin:0 0 6px;color:var(--ink)}
+.share p{margin:0;font-size:15px;color:var(--soft)}
+.share .u{font-size:12.5px;overflow-wrap:anywhere;margin-top:8px}
+@media(max-width:420px){.share{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+<main class="wrap">
+<aside class="share" aria-label="QR코드">
+  <div class="qr" id="qr" role="img" aria-label="이 자료집으로 연결되는 QR코드"></div>
+  <div>
+    <h2>QR로 함께 보기</h2>
+    <p>휴대폰 카메라로 찍으면 이 자료집이 바로 열립니다. 앱이나 로그인은 필요 없습니다.</p>
+    <p class="u" id="qrurl"></p>
+  </div>
+</aside>
+<section id="route">
+  <h2>오늘 걷는 길</h2>
+  <ol class="route" id="routeList"></ol>
+  <p class="tip">파란 줄은 대학로 아래를 흐르던 대학천(흥덕동천)입니다. 지점을 누르면 그 장소 이야기로 넘어갑니다.</p>
+</section>
+
+<style>
+.stop{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px 10px;margin:0 0 18px}
+.stop h3{font-size:22px;margin:0 0 4px;display:flex;gap:10px;align-items:baseline}
+.stop h3 i{font-style:normal;font-family:"Noto Sans KR",sans-serif;font-size:15px;color:var(--water);font-weight:700;flex:none}
+.stop .where{font-size:14px;color:var(--soft);margin:0 0 12px}
+.stop p{margin:0 0 14px}
+.stop ul{margin:0 0 14px;padding-left:1.1em}
+.stop li{margin:0 0 6px}
+.year{font-weight:700;color:var(--brick);white-space:nowrap}
+.quote{border-left:4px solid var(--brick);padding:4px 0 4px 14px;margin:0 0 14px;color:var(--soft)}
+</style>
+<section id="stops">
+  <h2>장소별 이야기</h2>
+
+  <article class="stop" id="s1">
+    <h3><i>01</i>대학로와 대학천</h3>
+    <p class="where">동성고 앞 · 혜화동 로터리</p>
+    <p>대학로 한가운데에는 흥덕동천이라는 물길이 흘렀습니다. 경성제국대학 앞을 흐른다고 '대학천'으로도 불렸고, 지금도 '대학천상가' 간판에 그 이름이 남아 있습니다. 물길은 1980년대 초 지하철 4호선 공사 때 완전히 덮였다가 2009년 실개천으로 돌아왔습니다.</p>
+    <p>경성제국대학은 민립대학설립운동에 맞서 조선총독부가 세운 관립 대학입니다. <span class="year">1924년</span> 예과, <span class="year">1926년</span> 법문학부와 의학부가 문을 열었습니다. 제국대학은 모두 9개로, 일본에 7개, 조선과 대만에 하나씩 있었습니다.</p>
+    <p>혜화동 로터리는 몽양 여운형이 암살된 현장이기도 합니다.</p>
+  </article>
+
+  <article class="stop" id="s2">
+    <h3><i>02</i>진아춘과 학림다방</h3>
+    <p class="where">대명거리 입구 · 대학로 119</p>
+    <ul>
+      <li><b>진아춘</b> <span class="year">1925</span> — 산둥 출신 화교가 문을 연 중국집. 경성제대가 생길 무렵부터 이 거리를 지켰고, 해방 뒤에는 문리대생들의 환영회와 사은회가 열렸습니다.</li>
+      <li><b>학림다방</b> <span class="year">1956</span> — 문리대 건너편에 문을 열어 '문리대 제25강의실'로 불렸습니다. 1981년 '학림사건'의 시작점이 된 곳입니다.</li>
+    </ul>
+    <p>두 곳 모두 서울미래유산입니다.</p>
+  </article>
+
+  <article class="stop" id="s3">
+    <h3><i>03</i>미야케 교수 관사 터</h3>
+    <p class="where">동숭동 25 · 옛 대학관사 19호</p>
+    <p>미야케 시카노스케(1899~1982)는 <span class="year">1927년</span> 경성제대 법문학부에 부임한 일본인 경제학 교수입니다. 식민지 대만에서 자란 그는 조선인의 처지를 남의 일로 보지 않았고, 조선인 학생들의 연구모임을 이끌었습니다.</p>
+    <p><span class="year">1934년 4월</span>, 서대문경찰서를 탈출한 독립운동가 이재유가 이 관사로 숨어들었습니다. 미야케는 다다미방 마루 밑에 굴을 파서 그를 한 달 넘게 숨겨 주었고, 체포된 뒤에는 취조를 하루 미뤄 이재유가 피할 시간을 벌어 주었습니다.</p>
+    <p>미야케는 징역 3년을 선고받았습니다. 사상사건으로 투옥된 경성제대 교수는 그가 유일합니다. <span class="year">1936년 12월 25일</span> 그가 가출옥한 날, 이재유는 다시 체포되었고 1944년 옥중에서 세상을 떠났습니다.</p>
+    <p class="quote">같은 시기 서대문형무소에는 흥남에서 조선인 노동자들과 노동운동을 하다 갇힌 일본인 이소가야 스에지도 있었습니다. 그는 끝까지 전향하지 않았고, 1984년 도쿄의 미야케 묘소를 찾아 꽃을 바쳤습니다.</p>
+  </article>
+
+  <article class="stop" id="s4">
+    <h3><i>04</i>옛 미라보 다리 자리</h3>
+    <p class="where">마로니에공원 앞</p>
+    <p>문리대 학생들은 학교 앞 실개천을 '센강', 그 위의 시멘트 다리를 '미라보 다리'라 부르며 파리를 꿈꿨습니다. 시인 김광규의 회고입니다. 낭만의 다리는 동시에 학생들이 거리로 나서던 길목이었습니다.</p>
+  </article>
+
+  <article class="stop" id="s5">
+    <h3><i>05</i>김상옥 의사 동상</h3>
+    <p class="where">마로니에공원</p>
+    <p>의열단원 김상옥은 <span class="year">1923년 1월 12일</span> 종로경찰서에 폭탄을 던졌습니다. 1월 22일 새벽, 자신이 나고 자란 효제동에서 천여 명의 군경과 3시간 동안 총격전을 벌이다 마지막 한 발로 생을 마쳤습니다. 동상은 1998년에 세워졌습니다.</p>
+  </article>
+
+  <article class="stop" id="s6">
+    <h3><i>06</i>구 경성제대 본관과 저항의 계보</h3>
+    <p class="where">현 예술가의 집 · 마로니에공원</p>
+    <p>1931년 완공된 본관은 한국인 최초로 서양 건축을 전문적으로 배운 박길룡이 설계했습니다. 장식을 덜어낸 외관과 평지붕이 특징입니다. 해방 뒤 이 일대는 서울대 문리대가 되었습니다.</p>
+    <ul>
+      <li>경성제대 조선인 학생들의 반제 운동</li>
+      <li><span class="year">1960</span> 4·19</li>
+      <li><span class="year">1964</span> 6·3 한일회담 반대</li>
+      <li><span class="year">1973.10.2</span> 서울대 문리대, 첫 유신 반대 시위</li>
+      <li><span class="year">1981</span> 학림사건</li>
+    </ul>
+    <p>1975년 서울대는 의과대학만 남기고 관악으로 옮겨 갔고, 빈자리에 마로니에공원이 들어섰습니다.</p>
+  </article>
+
+  <article class="stop" id="s7">
+    <h3><i>07</i>아르코미술관·아르코예술극장</h3>
+    <p class="where">마로니에공원 옆</p>
+    <p>건축가 김수근의 작품입니다. 붉은 벽돌과 담쟁이로 대학로의 인상을 만들어, 건축계에서는 대학로를 '김수근밸리'라고도 부릅니다. 저항의 공간이던 문리대가 떠난 자리가 예술의 거리가 되었습니다. 근처 방송통신대 역사관은 1912년에 지은 옛 중앙시험소 건물입니다.</p>
+  </article>
+
+  <article class="stop" id="s8">
+    <h3><i>08</i>대한의원</h3>
+    <p class="where">서울대학교병원 안</p>
+    <p><span class="year">1908년</span> 문을 연 대한제국의 근대 병원입니다. 일제강점기에는 경성제대 의학부 부속병원, 해방 뒤에는 서울대병원이 되었습니다.</p>
+    <ul>
+      <li><span class="year">1909</span> 이재명 의사의 칼에 찔린 이완용이 이곳에서 치료받고 살아났습니다.</li>
+      <li><span class="year">1938</span> 도산 안창호가 이곳(당시 경성제대 부속병원)에서 숨을 거두었습니다.</li>
+    </ul>
+    <p>같은 병원이 매국노를 살려 내고, 독립운동가의 마지막을 지켜보았습니다. 대학천은 이화사거리에서 꺾여 전태일다리 아래 청계천으로 흘러듭니다.</p>
+  </article>
+</section>
+
+<style>
+.poem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin:0 0 18px}
+.poem h3{font-size:21px;margin:0 0 8px}
+.verse{font-family:"Gowun Batang",serif;font-size:18px;line-height:1.9;margin:14px 0 0}
+.verse p{margin:0 0 16px}
+.verse .ref{color:var(--water);font-style:italic}
+</style>
+<section id="poems">
+  <h2>시와 노래</h2>
+  <div class="poem">
+    <h3>김광규, 「희미한 옛사랑의 그림자」</h3>
+    <p>4·19 때 문리대 1학년이던 시인이 1979년에 쓴 시입니다. 4·19가 나던 해 혜화동 로터리에서 노래하던 청년들이 18년 뒤 넥타이를 매고 다시 모여, 목소리를 낮춘 채 동숭동 길을 걷습니다. 시집 『우리를 적시는 마지막 꿈』(1980)에 실렸고, 이 시집은 당시 판매 금지됐다가 1995년 다시 나왔습니다.</p>
+  </div>
+  <div class="poem">
+    <h3>기욤 아폴리네르, 「미라보 다리」(1912)</h3>
+    <p>레오 페레가 곡을 붙여 불렀습니다.</p>
+    <div class="verse" id="verse"></div>
+  </div>
+</section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line)}
+.tl li{display:grid;grid-template-columns:4.2em 1fr;gap:12px;padding:8px 0 8px 14px;position:relative}
+.tl li::before{content:"";position:absolute;left:-7px;top:17px;width:11px;height:11px;border-radius:50%;background:var(--brick)}
+.tl b{color:var(--brick);font-variant-numeric:tabular-nums}
+</style>
+<section id="timeline">
+  <h2>한눈에 보는 연표</h2>
+  <ol class="tl" id="tl"></ol>
+</section>
+
+<style>
+.read{padding-left:1.1em;margin:0}
+.read li{margin:0 0 8px}
+.read a{color:var(--water)}
+footer{padding:30px 0 44px;font-size:14px;color:var(--soft)}
+</style>
+<section id="read">
+  <h2>더 읽을거리</h2>
+  <ul class="read">
+    <li>김경일, 『제국과 식민지 사이에서』</li>
+    <li>이소가야 스에지, 『우리 청춘의 조선』</li>
+    <li>안재성, 『경성 트로이카』(소설)</li>
+    <li>김광규, 『우리를 적시는 마지막 꿈』</li>
+    <li>조우철, 『흥덕동천 100년의 흐름』</li>
+    <li><a href="https://i815.or.kr/2018/scholarship/domesticHistoricSite.do?mode=V&no=368">독립기념관 국내 독립운동사적지 「미야케 관사 터」</a></li>
+    <li><a href="https://m.seoul.co.kr/news/plan/seoulgrand/2020/06/10/20200610022001">『서울신문』 서울미래유산 그랜드 투어: 대학로</a></li>
+  </ul>
+</section>
+</main>
+<footer><div class="wrap">혜화동 근현대사 흔적 걷기 · 대학로 평화답사 참가자 자료</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+  const LINK = "https://henry8298.github.io/hyehwa.html";
+  document.getElementById("qrurl").textContent = LINK;
+  const qbox = document.getElementById("qr");
+  if (window.QRCode) {
+    new QRCode(qbox, { text: LINK, width: 384, height: 384, colorDark: "#241a12", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+  } else {
+    qbox.textContent = "QR코드를 불러오지 못했습니다.";
+  }
+  const stops = [
+    ["s1","동성고 앞","대학로와 대학천"],
+    ["s2","진아춘·학림다방","대학로의 100년을 지켜본 두 집"],
+    ["s3","미야케 교수 관사 터","제국대학 교수의 집에 숨은 독립운동가"],
+    ["s4","옛 미라보 다리 자리","문리대생의 낭만과 저항"],
+    ["s5","김상옥 의사 동상","종로경찰서 투탄과 효제동"],
+    ["s6","구 경성제대 본관","저항의 계보"],
+    ["s7","아르코미술관·예술극장","김수근의 붉은 벽돌"],
+    ["s8","대한의원","같은 병원, 두 사람"]
+  ];
+  document.getElementById("routeList").innerHTML = stops.map((s,i)=>
+    `<li><a href="#${s[0]}"><span class="n">${i+1}</span><b>${s[1]}</b><span>${s[2]}</span></a></li>`).join("");
+
+  const tl = [
+    ["1908","대한의원 개원"],["1909","이재명 의거, 이완용 대한의원에서 치료"],
+    ["1923","김상옥, 종로경찰서 투탄과 효제동 순국"],["1924","경성제국대학 예과 개설"],
+    ["1925","진아춘 개업"],["1926","경성제대 법문학부·의학부 개교"],
+    ["1927","미야케 시카노스케 부임"],["1931","경성제대 본관 완공(박길룡 설계)"],
+    ["1934","미야케, 이재유를 관사에 숨긴 일로 검거"],["1936","미야케 가출옥, 같은 날 이재유 체포"],
+    ["1938","안창호, 경성제대 부속병원에서 서거"],["1946","서울대학교 설립"],
+    ["1956","학림다방 개업"],["1960","4·19"],["1964","6·3 한일회담 반대"],
+    ["1973","10월 2일, 문리대 첫 유신 반대 시위"],["1975","서울대 관악 이전, 마로니에공원 조성"],
+    ["1979","김광규 「희미한 옛사랑의 그림자」"],["1981","학림사건"],
+    ["1998","김상옥 의사 동상 건립"],["2009","대학로 실개천 복원"]
+  ];
+  document.getElementById("tl").innerHTML = tl.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join("");
+
+  const ref = `<p class="ref">시간의 종은 울리고 밤은 저물어<br>세월은 흘러도 나는 여기 남아있네</p>`;
+  const st = [
+    "미라보 다리 아래 센강은 흐르고<br>우리 사랑도 흘러가네<br>잊지 말아야 할까<br>기쁨은 언제나 괴로움 뒤에 찾아왔음을",
+    "두 손 맞잡고 얼굴 마주하고 있자<br>우리 팔로 이은 다리 아래로<br>영원한 눈길에 지친<br>물결이 흘러가는 동안",
+    "사랑은 가네 흐르는 이 물처럼<br>사랑은 가네<br>삶은 이리도 더딘데<br>희망은 어찌 이리도 뜨거운가",
+    "날이 가고 또 한 주가 가도<br>지나간 시간도<br>사랑도 돌아오지 않네<br>미라보 다리 아래 센강은 흐르고"
+  ];
+  document.getElementById("verse").innerHTML = st.map(s=>`<p>${s}</p>${ref}`).join("");
+}
+</script>
+</body>
+</html>
