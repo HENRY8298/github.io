@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>혜화동 근현대사 흔적 걷기 QR</title>
+<meta name="claude:search" content="대학로 답사 참가자에게 보여 주는 QR코드 안내 카드입니다. 휴대폰 카메라로 QR을 찍으면 참가자 자료집이 열립니다. 붉은 벽돌색 바탕에 흰 카드 한 장으로 된 포스터형 화면이며, 링크 복사 버튼이 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분하고 단정한 안내판
+   IDEA: 대학로 붉은 벽돌 벽에 붙인 답사 안내 카드
+   PICTURE: 크게 찍히는 QR 한 장
+   COLOUR and TYPE: 벽돌 #8f3b2b, 종이 흰색, 먹색 / 고운바탕 + 본고딕
+   LAYOUT: 한 화면 한 카드, 가운데 정렬 */
+:root{color-scheme:light dark;--bg:light-dark(#8f3b2b,#3a1a14);--card:light-dark(#fffaf4,#1f1714);--ink:light-dark(#22190f,#f3e9df);--soft:light-dark(#6b5a4c,#c9b8a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px;
+background-image:linear-gradient(rgba(255,255,255,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.06) 2px,transparent 2px);background-size:100% 36px,72px 36px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.card{background:var(--card);width:min(440px,100%);border-radius:18px;padding:32px 28px 28px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+h1{font:700 clamp(26px,6vw,34px)/1.15 "Gowun Batang",serif;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 22px}
+#qr{display:inline-block;background:#fff;padding:16px;border-radius:12px}
+#qr img,#qr canvas{display:block;width:min(280px,70vw)!important;height:auto!important}
+.how{margin:20px 0 6px;font-weight:600}
+.url{font-size:13px;color:var(--soft);overflow-wrap:anywhere;margin:0 0 16px}
+button{font:600 16px "Noto Sans KR",sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid #d98b4a;outline-offset:2px}
+.note{font-size:13px;color:var(--soft);margin:18px 0 0}
+</style>
+<main class="card">
+  <h1>혜화동 근현대사<br>흔적 걷기</h1>
+  <p class="sub">대학로 평화답사 · 2026년 12월 12일</p>
+  <div id="qr" role="img" aria-label="참가자 자료집 QR코드"></div>
+  <p class="how">휴대폰 카메라로 찍으면 참가자 자료가 바로 열립니다 (앱·로그인 필요 없음)</p>
+  <p class="url" id="url"></p>
+  <button id="copy" type="button">링크 복사</button>
+  <p class="note">오늘 걷는 길, 장소별 이야기, 시와 노래, 연표가 들어 있습니다.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+  const LINK = "https://claude.ai/artifact/2mpLWh3iXUoYn7zsdcv8YD";
+  document.getElementById("url").textContent = LINK;
+  const box = document.getElementById("qr");
+  if (window.QRCode) {
+    new QRCode(box, { text: LINK, width: 560, height: 560, colorDark: "#22190f", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+  } else {
+    box.textContent = "QR코드를 불러오지 못했습니다. 아래 링크를 이용해 주세요.";
+  }
+  const btn = document.getElementById("copy");
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(LINK); btn.textContent = "복사했습니다"; }
+    catch (e) { btn.textContent = "주소를 길게 눌러 복사하세요"; }
+    setTimeout(() => { btn.textContent = "링크 복사"; }, 2500);
+  });
+}
+</script>
+</body>
+</html>
